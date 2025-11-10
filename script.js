@@ -1,4 +1,4 @@
-
+let cartArray = [];
 const productNameInput = document.getElementById('product-name');
 const productPriceInput = document.getElementById('product-price');
 const addProductButton = document.getElementById('add-product');
@@ -20,3 +20,25 @@ function removeItem(event) {
   updateTotalPrice(-price);
   item.remove();
 }
+
+
+
+addProductButton.addEventListener("click", () => {
+    let name = productNameInput.value;
+    let price = productPriceInput.value;
+
+    cartArray.push(name);
+    cartArray.push(price);
+    renderList();
+})
+
+
+function renderList() {
+    for (let i = 0; i < cartArray.length; i++) {
+        let listItem = document.createElement("li");
+        listItem.innerText = cartArray[i];
+        cart.appendChild(listItem);
+        
+    }
+}
+
