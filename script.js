@@ -5,7 +5,6 @@ const addProductButton = document.getElementById('add-product');
 const cart = document.getElementById('cart');
 const totalPriceSpan = document.getElementById('total-price');
  
-let totalPrice = 0;
  
 // Function to update the total price
 function updateTotalPrice(amount) {
@@ -24,21 +23,36 @@ function removeItem(event) {
 
 
 addProductButton.addEventListener("click", () => {
-    let name = productNameInput.value;
-    let price = productPriceInput.value;
 
-    cartArray.push(name);
-    cartArray.push(price);
+    let productObj = {
+        name: productNameInput.value,
+        price: parseFloat(productPriceInput.value)
+    };
+
+    cartArray.push(productObj);
+
     renderList();
+
+    productNameInput.value = "";
+    productPriceInput.value = "";
 })
 
 
+
+
 function renderList() {
-    for (let i = 0; i < cartArray.length; i++) {
+    cart.innerHTML = "";
+
+    let totalPrice = 0;
+
+    cartArray.forEach(product => {
         let listItem = document.createElement("li");
-        listItem.innerText = cartArray[i];
+        listItem.textContent = `${product.name} - $${product.price.toFixed(2)}`;
         cart.appendChild(listItem);
-        
-    }
+
+        totalPrice = totalPrice + product.price;
+    });
+
+    totalPriceSpan.textContent = totalPrice.toFixed(2);
 }
 
