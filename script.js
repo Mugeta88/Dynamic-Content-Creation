@@ -28,6 +28,10 @@ addProductButton.addEventListener("click", () => {
         price: parseFloat(productPriceInput.value)
     };
 
+    if (!name || isNaN(price)) {
+        alert("Please enter a valid product name and price!");        
+    }
+
     cartArray.push(productObj);
 
     renderList();
