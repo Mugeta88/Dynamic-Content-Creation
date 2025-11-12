@@ -1,0 +1,8 @@
+Relfection Questions:
+1) I used JavaScript to create new list items each time a product was added. Inside my function, I used document.createElement("li") to make a new <li> tag, then used .textContent to display the product name and price. After that, I used appendChild() to add it to the main <ul> element in the HTML. This way, every time I clicked the “Add Product” button, a new item would appear on the page without needing to refresh.
+
+2) I made sure the total price was recalculated every time the list was re-rendered. Inside my loop that goes through all the items in the cart, I kept a running total by adding up each product’s price. After the loop finished, I displayed the total using textContent and formatted it with .toFixed(2) so it would always show two decimal places like money does.
+
+3) To prevent errors, I checked if the user actually entered a product name and a valid price before adding it to the list. I used an if statement to make sure the name wasn’t empty and the price wasn’t NaN. If something was wrong, I showed an alert message asking the user to enter valid information. This helped keep the cart from showing blank or broken items.
+
+4) Getting the remove feature to work correctly was one of the hardest parts for me. At first, nothing happened when I tried to click on an item, and I learned it was because I was checking for the wrong tag name and not storing the right index for each list item. I also had to understand how to use dataset and how to re-render the list after removing an item from the array. Once I figured that out, it finally worked, but it took a lot of testing and trial and error.
